@@ -19,6 +19,7 @@ import { Project } from './projects';
 export class ExperienceShowcase implements AfterViewInit, OnDestroy {
   readonly projects = input.required<readonly Project[]>();
   readonly projectOpened = output<string>();
+  protected readonly artworkLayers = ['background', 'subject', 'foreground'] as const;
   protected readonly projectCount = computed(() =>
     this.projects().length.toString().padStart(2, '0'),
   );
@@ -60,5 +61,27 @@ export class ExperienceShowcase implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.stopStack?.();
+  }
+
+  protected moveArtwork(event: PointerEvent): void {
+    if (event.pointerType === 'touch') return;
+
+    const visual = event.currentTarget as HTMLElement;
+    const { left, top, width, height } = visual.getBoundingClientRect();
+    if (!width || !height) return;
+
+    // Use the stationary wrapper so the tilt never changes the pointer's reference frame.
+    const x = Math.max(-1, Math.min(1, ((event.clientX - left) / width) * 2 - 1));
+    const y = Math.max(-1, Math.min(1, ((event.clientY - top) / height) * 2 - 1));
+    visual.style.setProperty('--pointer-x', x.toString());
+    visual.style.setProperty('--pointer-y', y.toString());
+    visual.setAttribute('data-parallax-active', '');
+  }
+
+  protected resetArtwork(event: PointerEvent): void {
+    const visual = event.currentTarget as HTMLElement;
+    visual.removeAttribute('data-parallax-active');
+    visual.style.removeProperty('--pointer-x');
+    visual.style.removeProperty('--pointer-y');
   }
 }

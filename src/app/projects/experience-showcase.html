@@ -64,10 +64,16 @@
               }
             </div>
           </div>
-          <div class="chapter-visual">
+          <div
+            class="chapter-visual"
+            (pointermove)="project.artwork && moveArtwork($event)"
+            (pointerleave)="resetArtwork($event)"
+            (pointercancel)="resetArtwork($event)"
+          >
             <button
               type="button"
               class="chapter-art"
+              [class.chapter-art--layered]="project.artwork"
               (click)="projectOpened.emit(project.name)"
               [attr.aria-label]="'Ver proyecto ' + project.name"
             >
@@ -75,15 +81,30 @@
                 ><span>UNA IDEA EN ACCIÓN</span
                 ><span>{{ project.number }} / {{ projectCount() }}</span></span
               >
-              <span class="image-frame"
-                ><span class="image-parallax"
-                  ><img
+              <span class="image-frame" aria-hidden="true">
+                @if (project.artwork; as artwork) {
+                  @for (layer of artworkLayers; track layer) {
+                    <img
+                      class="image-layer"
+                      [class]="'image-layer--' + layer"
+                      [src]="'assets/projects/' + artwork + '-' + layer + '.svg'"
+                      alt=""
+                      loading="lazy"
+                      width="960"
+                      height="680"
+                    />
+                  }
+                } @else {
+                  <img
+                    class="image-preview"
                     [src]="'assets/projects/' + project.image"
-                    [alt]="project.name + ' — imagen del proyecto'"
+                    alt=""
                     loading="lazy"
                     width="720"
-                    height="480" /></span
-              ></span>
+                    height="480"
+                  />
+                }
+              </span>
               <span class="art-bottom">
                 <span>{{ project.name }}</span>
                 <span class="art-arrow" aria-hidden="true"><span class="link-arrow"></span></span>

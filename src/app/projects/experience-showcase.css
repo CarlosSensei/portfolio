@@ -164,6 +164,7 @@
   padding: 8px 0;
 }
 .chapter-art {
+  --card-angle: -3deg;
   position: relative;
   display: block;
   min-width: 0;
@@ -173,16 +174,12 @@
   background: var(--project-color);
   color: var(--ink);
   text-align: left;
-  transform: rotate(-3deg);
+  transform: perspective(900px) translateY(0) rotate(var(--card-angle)) rotateX(0) rotateY(0);
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   box-shadow: 0 28px 60px #0003;
 }
 .alternate .chapter-art {
-  transform: rotate(3deg);
-}
-.chapter-art:hover,
-.chapter-art:focus-visible {
-  transform: rotate(0) translateY(-8px);
+  --card-angle: 3deg;
 }
 .art-top {
   padding-bottom: 18px;
@@ -197,24 +194,60 @@
   margin: 25px 0;
   background: #24241f12;
 }
-.image-parallax {
-  display: block;
-  position: absolute;
-  inset: 0;
+.chapter-art--layered .image-frame {
+  aspect-ratio: 960 / 680;
+  border-radius: 8px;
 }
 .image-frame img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
+}
+.image-preview {
   filter: saturate(0.75);
   transition:
     transform 0.65s,
     filter 0.65s;
 }
-.chapter-art:hover img {
-  transform: scale(1.05);
-  filter: saturate(1);
+.image-layer--background {
+  scale: 1.06;
+}
+.chapter-art:focus-visible {
+  transform: translateY(-8px);
+}
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .chapter-art:not(.chapter-art--layered):hover {
+    transform: translateY(-8px);
+  }
+  .chapter-art:hover .image-preview {
+    transform: scale(1.05);
+    filter: saturate(1);
+  }
+  .chapter-visual[data-parallax-active] .chapter-art--layered {
+    transform: perspective(900px) translateY(-8px) rotate(0)
+      rotateX(calc(var(--pointer-y) * -7deg)) rotateY(calc(var(--pointer-x) * 8deg));
+    transition-duration: 220ms;
+  }
+  .image-layer {
+    transform: translate3d(
+        calc(var(--pointer-x, 0) * var(--layer-shift)),
+        calc(var(--pointer-y, 0) * var(--layer-shift)),
+        0
+    );
+    transition: transform 260ms ease-out;
+  }
+  .image-layer--background {
+    --layer-shift: -1.5%;
+  }
+  .image-layer--subject {
+    --layer-shift: 2%;
+  }
+  .image-layer--foreground {
+    --layer-shift: 4.5%;
+  }
 }
 .art-bottom > span:first-child {
   font-family: 'Manrope', sans-serif;
@@ -313,28 +346,6 @@ button:focus-visible {
     gap: 10px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-  }
-  .chapter-copy,
-  .chapter-visual,
-  .image-parallax {
-    translate: none;
-  }
-  .chapter-art:hover,
-  .chapter-art:focus-visible,
-  .alternate .chapter-art:hover,
-  .alternate .chapter-art:focus-visible {
-    transform: none;
-  }
-  .chapter-art:hover img {
-    transform: none;
-  }
-}
-
 /* Cada proyecto permanece detrás del siguiente hasta cerrar la pila. */
 .project-stack {
   position: relative;
@@ -356,6 +367,14 @@ button:focus-visible {
   box-shadow: 0 -22px 65px #0006;
 }
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+  .chapter-art:focus-visible {
+    transform: rotate(var(--card-angle));
+  }
   :host(.has-stack) .project-chapter {
     position: relative;
     top: auto;

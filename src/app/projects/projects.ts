@@ -3,6 +3,7 @@ export type Project = {
   number: string;
   type: string;
   image: string;
+  artwork?: string;
   tags: string;
   color: string;
   description: string;
@@ -16,6 +17,7 @@ export const PROJECTS: readonly Project[] = [
     type: 'Producto',
     tags: 'Angular / Spring Boot / CRM',
     image: 'crm-project.jpg',
+    artwork: 'crm',
     number: '01',
     description:
       'Una herramienta de gestión diaria en cualquier empresa. Clientes, presupuestos, pedidos y seguimiento en una misma aplicación. Mock de frontend para testear propuestas de UX/UI',
@@ -28,6 +30,7 @@ export const PROJECTS: readonly Project[] = [
     type: 'Experiencia',
     tags: 'Angular / GSAP / E-commerce',
     image: 'ecommerce.jpg',
+    artwork: 'nova',
     number: '02',
     description:
       'Exploración de un e-commerce de gadgets donde la narrativa visual y el movimiento guían la navegación. Prototipo de interfaz sin pasarela de pago.',
@@ -40,6 +43,7 @@ export const PROJECTS: readonly Project[] = [
     type: 'Producto',
     tags: 'Angular / TypeScript / Lectura',
     image: 'ojo.jpg',
+    artwork: 'fastread',
     number: '03',
     description:
       'Un entrenador de lectura palabra a palabra, con velocidad configurable y carga de archivos. Una interfaz diseñada para mantener el foco.',
@@ -52,6 +56,7 @@ export const PROJECTS: readonly Project[] = [
     type: 'Experiencia',
     tags: 'Angular / Signals / Game loop',
     image: 'shark.jpg',
+    artwork: 'fish',
     number: '04',
     description:
       'Un pequeño laboratorio de interacción: colisiones, física y dificultad progresiva en un juego construido con Angular.',
@@ -64,6 +69,7 @@ export const PROJECTS: readonly Project[] = [
     type: 'Producto',
     tags: 'Angular / Componentes / UI',
     image: 'code.jpg',
+    artwork: 'ronin',
     number: '05',
     description:
       'Librería de componentes en desarrollo para explorar reutilización, consistencia visual y patrones de interacción.',
@@ -76,6 +82,7 @@ export const PROJECTS: readonly Project[] = [
     type: 'Producto',
     tags: 'Angular / Reservas / En desarrollo',
     image: 'dashboard.jpg',
+    artwork: 'table',
     number: '06',
     description:
       'Aplicación de reservas de restaurantes. El modo cliente es la primera pieza; la gestión del restaurante y el backend siguen en desarrollo. Usuarios: admin@test.com, user@test.com y owner@test.com Contraseña: 12345678',
@@ -88,6 +95,7 @@ export const PROJECTS: readonly Project[] = [
     type: 'Experiencia',
     tags: 'Angular / Three.js / Game',
     image: 'faro.jpg',
+    artwork: 'faro',
     number: '07',
     description:
       'Mini juego 3d de rpg hecho con Three.js. Pequeña intro ilustrada y mini juego en 3d',
